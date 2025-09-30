@@ -1,0 +1,33 @@
+Generation 15:
+
+[1] score=0.708
+访存优先策略：当内存带宽不足时，优先通过 ARRAY_PARTITION（小数组适用complete，大数组按访问模式选择block/cyclic，分区因子≤4以控制资源）、ARRAY_RESHAPE（适用于需要同时提升并行度和降低存储资源的情况）或 STREAM（适用于顺序访问场景）扩展带宽；PIPELINE 用于最内层关键循环，需结合 DEPENDENCE（type=inter/intra，direction=RAW/WAR，distance≥2）消除循环间/内假依赖；UNROLL 因子（建议2-8）需与带宽扩展倍数匹配，避免对单端口内存的循环展开；DATAFLOW 适用于无数据反馈且任务粒度均衡的模块级流水，FIFO深度需≥max(2, 数据生产/消费速率比值)；所有优化前需通过依赖分析确认无资源冲突（BRAM/DSP使用率≤80%）。
+
+[2] score=0.738
+访存优先策略：当内存带宽不足时，优先通过 ARRAY_PARTITION（小数组适用complete，大数组按访问模式选择block/cyclic，分区因子≤4以控制资源）、ARRAY_RESHAPE（适用于需要同时提升并行度和降低存储资源的情况）或 STREAM（适用于顺序访问场景）扩展带宽；PIPELINE 用于最内层关键循环，需结合 DEPENDENCE（type=inter/intra，direction=RAW/WAR，distance≥2）消除循环间/内假依赖；UNROLL 因子（建议2-8）需与带宽扩展倍数匹配，避免对单端口内存的循环展开；DATAFLOW 适用于无数据反馈且任务粒度均衡的模块级流水，FIFO深度需≥max(2, 数据生产/消费速率比值)；所有优化前需通过依赖分析确认无资源冲突（BRAM/DSP使用率≤80%）。
+
+[3] score=0.617
+访存优先策略：当内存带宽不足时，优先通过以下方式扩展带宽：
+- ARRAY_PARTITION：小数组（元素数≤64）适用complete；大数组按访问模式选择block（连续访问）或cyclic（交错访问），分区因子建议2-4以控制资源
+- ARRAY_RESHAPE：适用于需同时提升并行度和降低存储资源的线性访问场景
+- STREAM：严格适用于顺序访问且仅需单生产者-消费者的场景
+
+循环优化准则：
+- PIPELINE：应用于最内层关键循环，需结合DEPENDENCE消除假依赖
+  - type=inter：循环间依赖，distance≥2
+  - type=intra：循环内依赖，direction=RAW/WAR
+- UNROLL：因子范围2-8，需与内存端口数匹配（单端口内存避免过度展开）
+
+DATAFLOW适用条件：
+- 任务间无数据反馈依赖
+- 任务粒度均衡（执行周期相差≤3倍）
+- FIFO深度设置：≥max(2, 数据生产周期/消费周期)
+
+资源约束检查：
+- 所有优化前需验证BRAM/DSP使用率≤80%
+- 分区后寄存器使用量不超过总资源70%
+- 并行线程数不超过可用DSP单元数
+
+[4] score=0.688
+访存优先策略：当内存带宽不足时，优先通过 ARRAY_PARTITION（小数组适用complete，大数组按访问模式选择block/cyclic，分区因子≤4以控制资源）、ARRAY_RESHAPE（适用于需要同时提升并行度和降低存储资源的情况）或 STREAM（适用于顺序访问场景）扩展带宽；PIPELINE 用于最内层关键循环，需结合 DEPENDENCE（type=inter/intra，direction=RAW/WAR，distance≥2）消除循环间/内假依赖；UNROLL 因子（建议2-8）需与带宽扩展倍数匹配，避免对单端口内存的循环展开；DATAFLOW 适用于无数据反馈且任务粒度均衡的模块级流水，FIFO深度需≥max(2, 数据生产/消费速率比值)；所有优化前需通过依赖分析确认无资源冲突（BRAM/DSP使用率≤80%）。
+

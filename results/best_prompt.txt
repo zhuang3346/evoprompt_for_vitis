@@ -1,0 +1,2 @@
+最佳提示词: 访存优先策略：当内存带宽不足时，优先通过 ARRAY_PARTITION（小数组适用complete，大数组按访问模式选择block/cyclic，分区因子≤4以控制资源）、ARRAY_RESHAPE（适用于需要同时提升并行度和降低存储资源的情况）或 STREAM（适用于顺序访问场景）扩展带宽；PIPELINE 用于最内层关键循环，需结合 DEPENDENCE（type=inter/intra，direction=RAW/WAR，distance≥2）消除循环间/内假依赖；UNROLL 因子（建议2-8）需与带宽扩展倍数匹配，避免对单端口内存的循环展开；DATAFLOW 适用于无数据反馈且任务粒度均衡的模块级流水，FIFO深度需≥max(2, 数据生产/消费速率比值)；所有优化前需通过依赖分析确认无资源冲突（BRAM/DSP使用率≤80%）。
+最佳分数: 0.742

@@ -1,0 +1,14 @@
+Generation 1:
+
+[1] score=0.658
+约束驱动的 Vitis HLS 策略：若提供 target_ii 则以其为目标，否则争取可达的最小 II。仅在关键路径循环使用 PIPELINE；当无环依赖且带宽/资源允许时对内层循环使用有限因子 UNROLL（因子与带宽并行度匹配）；对频繁并行访问的数组按访问维度进行 ARRAY_PARTITION/RESHAPE（因子与 UNROLL 协同）；可分解为生产-消费链时启用 DATAFLOW 并使用合适 FIFO depth；仅在确认是假依赖时使用 DEPENDENCE 解除。优先最小必要的 pragmas，避免互相冲突与冗余。
+
+[2] score=0.633
+约束驱动的 Vitis HLS 策略：若提供 target_ii 则以其为目标，否则争取可达的最小 II。仅在关键路径循环使用 PIPELINE；当无环依赖且带宽/资源允许时对内层循环使用有限因子 UNROLL（因子与带宽并行度匹配）；对频繁并行访问的数组按访问维度进行 ARRAY_PARTITION/RESHAPE（因子与 UNROLL 协同）；可分解为生产-消费链时启用 DATAFLOW 并使用合适 FIFO depth；仅在确认是假依赖时使用 DEPENDENCE 解除。优先最小必要的 pragmas，避免互相冲突与冗余。
+
+[3] score=0.692
+访存优先策略：当内存带宽不足时，优先通过 ARRAY_PARTITION（complete/block/cyclic 按需选择，小数组适用 complete）、ARRAY_RESHAPE 或 STREAM 扩展带宽，再考虑提高 UNROLL 因子；PIPELINE 仅用于关键循环，需结合 DEPENDENCE 消除假依赖并保证 II 可行；UNROLL 因子需与带宽扩展匹配，避免对带宽未扩展的循环进行大因子展开；DATAFLOW 用于任务级并行，互联通道采用 FIFO 且 depth≥2 以平衡吞吐与资源；所有优化需以依赖分析为基础，确保无冲突且资源可控。
+
+[4] score=0.633
+约束驱动的 Vitis HLS 优化策略：若提供 target_ii 则以其为目标，否则争取可达的最小 II。仅在关键路径循环使用 PIPELINE；当无环依赖且带宽/资源允许时对内层循环使用有限因子 UNROLL（因子与带宽并行度匹配）；对频繁并行访问的数组按访问维度进行 ARRAY_PARTITION/RESHAPE（因子与 UNROLL 协同，优先选择 complete/block/cyclic 中与访问模式最匹配的方式）；可分解为生产-消费链时启用 DATAFLOW 并使用合适 FIFO depth；仅在确认是假依赖时使用 DEPENDENCE 解除。优先最小必要的 pragmas，避免互相冲突与冗余。
+

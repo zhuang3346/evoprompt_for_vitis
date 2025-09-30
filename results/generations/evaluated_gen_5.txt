@@ -1,0 +1,14 @@
+Generation 5:
+
+[1] score=0.717
+访存优先策略：当内存带宽不足时，优先通过 ARRAY_PARTITION（维度与方式：complete/block/cyclic 按需选择，小数组适用 complete）、ARRAY_RESHAPE 或 STREAM 扩展带宽，再考虑提高 UNROLL 因子；PIPELINE 仅用于关键循环，需结合 DEPENDENCE 消除假依赖并保证 II 可行；UNROLL 因子需与带宽扩展匹配，避免对带宽未扩展的循环进行大因子展开；DATAFLOW 用于任务级并行，互联通道采用 FIFO 且 depth≥2 以平衡吞吐与资源；所有优化需以依赖分析为基础，确保无冲突且资源可控。
+
+[2] score=0.700
+访存优先策略：当内存带宽不足时，优先通过 ARRAY_PARTITION（维度与方式：complete/block/cyclic 按需选择，小数组适用 complete）、ARRAY_RESHAPE 或 STREAM 扩展带宽，再考虑提高 UNROLL 因子；PIPELINE 仅用于关键循环，需结合 DEPENDENCE 消除假依赖并保证 II 可行；UNROLL 因子需与带宽扩展匹配，避免对带宽未扩展的循环进行大因子展开；DATAFLOW 用于任务级并行，互联通道采用 FIFO 且 depth≥2 以平衡吞吐与资源；所有优化需以依赖分析为基础，确保无冲突且资源可控。
+
+[3] score=0.700
+访存优先策略：当内存带宽不足时，优先通过 ARRAY_PARTITION（维度与方式：complete/block/cyclic 按需选择，小数组适用 complete）、ARRAY_RESHAPE 或 STREAM 扩展带宽，再考虑提高 UNROLL 因子；PIPELINE 仅用于关键循环，需结合 DEPENDENCE 消除假依赖并保证 II 可行；UNROLL 因子需与带宽扩展匹配，避免对带宽未扩展的循环进行大因子展开；DATAFLOW 用于任务级并行，互联通道采用 FIFO 且 depth≥2 以平衡吞吐与资源；所有优化需以依赖分析为基础，确保无冲突且资源可控。
+
+[4] score=0.683
+访存优先策略：在内存带宽受限时，优先采用 ARRAY_PARTITION（小数组或需全并行访问时用 complete，大数组按访问模式选择 block/cyclic，一维数组优先 cyclic，多维数组按最内层循环索引维度划分）、ARRAY_RESHAPE（适用于需要同时提升并行度和减少 BRAM 使用的场景）或 STREAM（适用于顺序访问的数组）扩展有效带宽；随后根据实际带宽需求调整 UNROLL 因子（通常为 2~16，不超过数组分区后端口数）；PIPELINE 重点应用于最内层或关键数据路径循环，配合 DEPENDENCE 消除跨迭代假依赖（尤其针对 RAW 和 WAR 类型，需通过编译反馈或仿真确认依赖距离）；UNROLL 需与带宽扩展协同，避免对未分区数组展开导致端口竞争；DATAFLOW 适用于任务间数据驱动且无循环携带依赖的模块级流水，FIFO depth 依据生产-消费速率差设置（通常≥2，数据量波动大时适当增加）；所有优化前必须进行依赖分析和资源评估，确保时序可收敛且 DSP/BRAM/FF 等关键资源符合约束。
+

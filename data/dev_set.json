@@ -1,0 +1,61 @@
+[
+  {
+    "kernel_name": "mmult",
+    "code_path": "./data/kernels/mmult.cpp",
+    "constraints": {
+      "target_clock_mhz": 200,
+      "target_ii": 1,
+      "latency_budget": 200000,
+      "resource_limits": { "DSP": 512, "BRAM": 256, "LUT": 400000, "FF": 400000 }
+    }
+  },
+  {
+    "kernel_name": "vec_add",
+    "code_path": "./data/kernels/vec_add.cpp",
+    "constraints": {
+      "target_clock_mhz": 250,
+      "target_ii": 1,
+      "latency_budget": 100000,
+      "resource_limits": { "DSP": 64, "BRAM": 64, "LUT": 200000, "FF": 200000 }
+    }
+  },
+  {
+    "kernel_name": "dot_product",
+    "code_path": "./data/kernels/dot_product.cpp",
+    "constraints": {
+      "target_clock_mhz": 250,
+      "target_ii": 1,
+      "latency_budget": 100000,
+      "resource_limits": { "DSP": 64, "BRAM": 64, "LUT": 150000, "FF": 150000 }
+    }
+  },
+  {
+    "kernel_name": "prefix_sum",
+    "code_path": "./data/kernels/prefix_sum.cpp",
+    "constraints": {
+      "target_clock_mhz": 250,
+      "target_ii": 2,
+      "latency_budget": 120000,
+      "resource_limits": { "DSP": 16, "BRAM": 32, "LUT": 100000, "FF": 100000 }
+    }
+  },
+  {
+    "kernel_name": "conv1d",
+    "code_path": "./data/kernels/conv1d.cpp",
+    "constraints": {
+      "target_clock_mhz": 200,
+      "target_ii": 1,
+      "latency_budget": 150000,
+      "resource_limits": { "DSP": 32, "BRAM": 64, "LUT": 120000, "FF": 120000 }
+    }
+  },
+  {
+    "kernel_name": "transpose",
+    "code_path": "./data/kernels/transpose.cpp",
+    "constraints": {
+      "target_clock_mhz": 200,
+      "latency_budget": 200000,
+      "resource_limits": { "DSP": 8, "BRAM": 128, "LUT": 180000, "FF": 180000 }
+    }
+  }
+]
